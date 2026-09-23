@@ -4,7 +4,7 @@
     "date": "2025-07-22",
     "venue": "UAI",
     "excerpt": "Invariant Risk Minimization (IRM) proposes an optimization scheme that uses causal features to improve generalization, and this work studies sparse and computationally efficient methods for invariant feature recovery.",
-    "citation": "Du, J., and Banerjee, A. (2025). Computationally Efficient Methods for Invariant Feature Selection with Sparsity.",
+    "citation": "Du, J., and Banerjee, A. (2025). Computationally Efficient Methods for Invariant Feature Selection with Sparsity. In Proceedings of the Forty-first Conference on Uncertainty in Artificial Intelligence (UAI 2025).",
     "paperUrl": "files/uai2025.pdf",
     "externalUrl": "https://proceedings.mlr.press/v286/du25b.html",
     "status": "available"
