@@ -1,0 +1,20 @@
+[
+  {
+    "title": "Federated EHR Generation, PyHealth",
+    "date": "Ongoing",
+    "highlights": [
+      "Developing generative models for electronic health records (EHR) that are trained across institutions without centralizing patient data",
+      "Contributing to PyHealth, an open-source deep learning toolkit for healthcare"
+    ],
+    "link": "https://github.com/sunlabuiuc/PyHealth",
+    "linkLabel": "PyHealth on GitHub"
+  },
+  {
+    "title": "Private Personalized Federated Reinforcement Learning",
+    "date": "Ongoing",
+    "highlights": [
+      "Federated reinforcement learning across heterogeneous environments that share latent structure, enabling client-specific policy adaptation under limited communication",
+      "Analyzing privacy–utility and personalization–generalization tradeoffs for federated policy learning"
+    ]
+  }
+]

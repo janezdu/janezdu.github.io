@@ -5,7 +5,7 @@
   "email": "zd16@illinois.edu",
   "bio": [
     "I am a PhD candidate in Computer Science at the University of Illinois Urbana-Champaign, advised by <a href=\"https://arindam.cs.illinois.edu/\">Professor Arindam Banerjee</a>, and expect to graduate in 2027. My research spans federated learning, reinforcement learning, privacy-preserving machine learning, multitask and multi-domain learning, and optimization, with applications in healthcare.",
-    "My current work focuses on private, personalized federated reinforcement learning across heterogeneous environments, and on federated generation of electronic health records (EHR) as part of the open-source PyHealth project. In 2026 I am a Research Scientist Intern, and then a Student Researcher, at Meta, where I study offline reinforcement learning for Facebook feed ranking.",
+    "My current work focuses on private, personalized federated reinforcement learning across heterogeneous environments, and on federated generation of electronic health records (EHR) as part of the open-source <a href=\"https://github.com/sunlabuiuc/PyHealth\">PyHealth</a> project. In 2026 I am a Research Scientist Intern at Meta, full-time over the summer and part-time through the fall, studying offline reinforcement learning for Facebook feed ranking.",
     "I earned my BS and MS from Cornell University, with a minor in Mathematics. During my MS, I was advised by <a href=\"https://www.cs.cornell.edu/~sridharan/\">Professor Karthik Sridharan</a>. I have also interned as a software developer at Microsoft and Geotab."
   ],
   "social": [

@@ -135,6 +135,45 @@
     });
   }
 
+  function appendHighlights(card, item) {
+    if (Array.isArray(item.highlights) && item.highlights.length > 0) {
+      const list = document.createElement("ul");
+      list.className = "teaching-highlights";
+      item.highlights.forEach((point) => {
+        const li = document.createElement("li");
+        li.textContent = point;
+        list.appendChild(li);
+      });
+      card.appendChild(list);
+    }
+
+    if (item.link) {
+      const link = document.createElement("a");
+      link.href = item.link;
+      link.textContent = item.linkLabel || "More information";
+      link.className = "inline-link";
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      card.appendChild(link);
+    }
+  }
+
+  function renderProjects(projects) {
+    const grid = byId("project-list");
+    projects.forEach((item) => {
+      const card = document.createElement("article");
+      card.className = "card";
+      card.innerHTML = `
+        <div class="card-head">
+          <h3>${item.title}</h3>
+          <span class="meta">${item.date || ""}</span>
+        </div>
+      `;
+      appendHighlights(card, item);
+      grid.appendChild(card);
+    });
+  }
+
   function renderInternships(internships) {
     const grid = byId("internship-list");
     internships.forEach((item) => {
@@ -148,26 +187,7 @@
         <p class="meta">${[item.role, item.location].filter(Boolean).join(" · ")}</p>
       `;
 
-      if (Array.isArray(item.highlights) && item.highlights.length > 0) {
-        const list = document.createElement("ul");
-        list.className = "teaching-highlights";
-        item.highlights.forEach((point) => {
-          const li = document.createElement("li");
-          li.textContent = point;
-          list.appendChild(li);
-        });
-        card.appendChild(list);
-      }
-
-      if (item.link) {
-        const link = document.createElement("a");
-        link.href = item.link;
-        link.textContent = item.linkLabel || "More information";
-        link.className = "inline-link";
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        card.appendChild(link);
-      }
+      appendHighlights(card, item);
 
       grid.appendChild(card);
     });
@@ -261,6 +281,7 @@
 
     const sections = [
       { file: "data/profile.json", render: renderHome },
+      { file: "data/projects.json", render: renderProjects },
       { file: "data/publications.json", render: renderPublications },
       { file: "data/internships.json", render: renderInternships },
       { file: "data/teaching.json", render: renderTeaching },
