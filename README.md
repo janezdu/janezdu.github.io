@@ -5,12 +5,9 @@ This repository was generated with the help of GPT-5.3-Codex and Claude Code, Ma
 
 ## Site Structure
 
-- `index.html`: About page
-- `publications.html`: Publications list
-- `talks.html`: Talks list
-- `teaching.html`: Teaching list
-- `files.html`: Downloadable files page
-- `data/content.json`: Main editable content source
+- `index.html`: The whole site, one scrolling page with About, Publications, Internships, and Teaching blocks; the navbar jumps to each one
+- `publications.html`, `teaching.html`, `talks.html`, `files.html`: Redirects to `index.html` so old links keep working
+- `data/*.json`: Editable content sources
 - `assets/css/styles.css`: Site styles
 - `assets/js/site.js`: Data loading and rendering logic
 - `files/`: PDFs and downloadable documents
@@ -21,9 +18,10 @@ Most updates happen in `data/<x>.json`:
 
 - Update name, email, and biography in `profile`
 - Add or edit publications in `publications`
-- Add or edit talks in `talks`
+- Add or edit internships in `internships` (`company`, `role`, `location`, `date`, `highlights`, optional `link`/`linkLabel`)
 - Add or edit teaching items in `teaching`
-- Add downloadable files in `files`
+
+Publications are shown newest first, sorted by `date`. `talks.json` and `files.json` are not currently shown on the site.
 
 Publication links support local and external hosting:
 

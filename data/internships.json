@@ -1,0 +1,42 @@
+[
+  {
+    "company": "Meta",
+    "role": "Research Scientist Intern → Student Researcher",
+    "location": "Menlo Park, CA",
+    "date": "May 2026 – Dec 2026",
+    "highlights": [
+      "Investigated propensity-free offline reinforcement learning for production Facebook feed blending",
+      "Showed through offline evaluation and online A/B tests that propensity information is critical to policy performance, motivating learned propensity estimation"
+    ]
+  },
+  {
+    "company": "Microsoft",
+    "role": "Software Development Intern",
+    "location": "Remote",
+    "date": "Summer 2021",
+    "highlights": [
+      "Built audio ML samples for Windows Machine Learning using ONNX Runtime and DirectML to demo high-performance inference"
+    ],
+    "link": "https://github.com/microsoft/Windows-Machine-Learning",
+    "linkLabel": "Windows-Machine-Learning on GitHub"
+  },
+  {
+    "company": "Microsoft",
+    "role": "Software Development Intern",
+    "location": "Redmond, WA",
+    "date": "Summer 2018",
+    "highlights": [
+      "Built an automated pipeline on Azure to collect performance logs from Universal Store microservices and turn them into capacity forecasts for the holiday shopping surge"
+    ]
+  },
+  {
+    "company": "Geotab",
+    "role": "Software Development Intern",
+    "location": "Oakville, ON",
+    "date": "Summers 2016, 2017",
+    "highlights": [
+      "Developed Selenium-based test suites that captured web interface screenshots to support translation workflows",
+      "Automated virtual machine creation for dev environments and visualized build server status with BigQuery"
+    ]
+  }
+]

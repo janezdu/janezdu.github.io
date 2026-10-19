@@ -1,19 +1,7 @@
 (function () {
   "use strict";
 
-  const page = document.body.dataset.page || "home";
-
-  const dataFiles = {
-    home: "data/profile.json",
-    publications: "data/publications.json",
-    talks: "data/talks.json",
-    teaching: "data/teaching.json",
-    files: "data/files.json",
-  };
-
-  async function loadContent() {
-    const url = dataFiles[page];
-    if (!url) return null;
+  async function loadJson(url) {
     const response = await fetch(url, { cache: "no-store" });
     if (!response.ok) {
       throw new Error(`Failed to load ${url}`);
@@ -98,7 +86,9 @@
       card.appendChild(link);
     }
 
-    publications.forEach((item) => {
+    const sorted = [...publications].sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+
+    sorted.forEach((item) => {
       const card = document.createElement("article");
       card.className = "card";
       card.innerHTML = `
@@ -145,26 +135,40 @@
     });
   }
 
-  function renderTalks(talks) {
-    const grid = byId("talk-list");
-    talks.forEach((item) => {
+  function renderInternships(internships) {
+    const grid = byId("internship-list");
+    internships.forEach((item) => {
       const card = document.createElement("article");
       card.className = "card";
       card.innerHTML = `
         <div class="card-head">
-          <h3>${item.title}</h3>
-          <span class="meta">${formatDate(item.date)}</span>
+          <h3>${item.company}</h3>
+          <span class="meta">${item.date || ""}</span>
         </div>
-        <p class="meta">${item.type} · ${item.venue} · ${item.location}</p>
-        <p>${item.details}</p>
+        <p class="meta">${[item.role, item.location].filter(Boolean).join(" · ")}</p>
       `;
+
+      if (Array.isArray(item.highlights) && item.highlights.length > 0) {
+        const list = document.createElement("ul");
+        list.className = "teaching-highlights";
+        item.highlights.forEach((point) => {
+          const li = document.createElement("li");
+          li.textContent = point;
+          list.appendChild(li);
+        });
+        card.appendChild(list);
+      }
+
       if (item.link) {
         const link = document.createElement("a");
         link.href = item.link;
-        link.textContent = "More information";
+        link.textContent = item.linkLabel || "More information";
         link.className = "inline-link";
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
         card.appendChild(link);
       }
+
       grid.appendChild(card);
     });
   }
@@ -224,53 +228,66 @@
     });
   }
 
-  function renderFiles(files) {
-    const grid = byId("file-list");
-    files.forEach((item) => {
-      const card = document.createElement("article");
-      card.className = "card";
-      card.innerHTML = `
-        <div class="card-head">
-          <h3>${item.title}</h3>
-        </div>
-        <p class="meta">${item.description}</p>
-      `;
-      const link = document.createElement("a");
-      link.href = item.path;
-      link.textContent = "Open file";
-      link.className = "inline-link";
-      card.appendChild(link);
-      grid.appendChild(card);
-    });
-  }
+  function setupScrollSpy() {
+    const links = Array.from(document.querySelectorAll(".nav a"));
+    const sections = links
+      .map((a) => document.querySelector(a.getAttribute("href")))
+      .filter(Boolean);
 
-  function markActiveNav() {
-    const links = document.querySelectorAll(".nav a");
-    links.forEach((a) => {
-      if (a.dataset.page === page) {
-        a.classList.add("active");
+    function update() {
+      // The active section is the last one whose top has passed below the sticky header.
+      const header = document.querySelector(".site-header");
+      const offset = (header ? header.offsetHeight : 0) + 24;
+      let current = sections[0];
+      sections.forEach((section) => {
+        if (section.getBoundingClientRect().top - offset <= 0) current = section;
+      });
+      // At the bottom of the page, highlight the last section even if it is short.
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+        current = sections[sections.length - 1];
       }
-    });
+      links.forEach((a) => {
+        a.classList.toggle("active", a.getAttribute("href") === `#${current.id}`);
+      });
+    }
+
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
   }
 
   async function init() {
     setFooterYear();
-    markActiveNav();
 
-    try {
-      const data = await loadContent();
-      if (page === "home") renderHome(data);
-      if (page === "publications") renderPublications(data);
-      if (page === "talks") renderTalks(data);
-      if (page === "teaching") renderTeaching(data);
-      if (page === "files") renderFiles(data);
-    } catch (err) {
-      const target = byId("page-error");
-      if (target) {
-        target.textContent = `Could not load content. Please check data/${page === "home" ? "profile" : page}.json.`;
-        target.className = "warning";
+    const sections = [
+      { file: "data/profile.json", render: renderHome },
+      { file: "data/publications.json", render: renderPublications },
+      { file: "data/internships.json", render: renderInternships },
+      { file: "data/teaching.json", render: renderTeaching },
+    ];
+
+    const failed = [];
+    await Promise.all(sections.map(async ({ file, render }) => {
+      try {
+        render(await loadJson(file));
+      } catch (err) {
+        failed.push(file);
+        console.error(err);
       }
-      console.error(err);
+    }));
+
+    if (failed.length > 0) {
+      const target = byId("page-error");
+      target.textContent = `Could not load content. Please check ${failed.join(", ")}.`;
+      target.className = "warning";
+    }
+
+    setupScrollSpy();
+
+    // Content renders after load, so re-apply any #hash jump once it exists.
+    if (location.hash) {
+      const target = document.querySelector(location.hash);
+      if (target) target.scrollIntoView();
     }
   }
 
