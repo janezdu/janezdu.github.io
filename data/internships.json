@@ -1,12 +1,12 @@
 [
   {
     "company": "Meta",
-    "role": "Research Scientist Intern → Part-time Research Intern",
+    "role": "Research Scientist Intern → Student Researcher",
     "location": "Menlo Park, CA",
     "date": "May 2026 – Dec 2026",
     "highlights": [
-      "Investigated propensity-free offline reinforcement learning for production Facebook feed blending",
-      "Showed through offline evaluation and online A/B tests that propensity information is critical to policy performance, motivating learned propensity estimation"
+      "Applied offline reinforcement learning to production Facebook feed ranking on the Discovery Leads team, learning blending policies from logged recommendation data (full-time over the summer, part-time through the fall)",
+      "Showed through off-policy evaluation and live A/B tests that behavior-policy propensities drive learned-policy performance; proposed learned propensity estimation to unlock previously unusable logged ranking data"
     ]
   },
   {

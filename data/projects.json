@@ -1,20 +1,22 @@
 [
   {
-    "title": "Federated EHR Generation, PyHealth",
-    "date": "Ongoing",
+    "title": "Federated Offline Reinforcement Learning with Inference-Time Policy Optimization",
+    "date": "Under review",
     "highlights": [
-      "Developing generative models for electronic health records (EHR) that are trained across institutions without centralizing patient data",
-      "Contributing to PyHealth, an open-source deep learning toolkit for healthcare"
+      "Federated offline RL lets agents learn from one another's logged experience without sharing data, but existing methods train a policy once and deploy it unchanged",
+      "Introduced FedITPO, in which agents jointly learn a policy, critic, and world model without exchanging data, then keep refining their policies at inference time by optimizing through the shared world model, with no risky real-world trial and error or further communication",
+      "On federated D4RL locomotion tasks, outperforms existing federated offline RL methods, approaches or matches a centralized oracle trained on pooled data, and stays more robust than standard policy federation as the mix of behavior quality shifts"
+    ]
+  },
+  {
+    "title": "Having It Both Ways: Personalization and Generalization in Federated EHR Generation",
+    "date": "Under review",
+    "highlights": [
+      "Synthetic electronic health records let hospitals share clinical distributions without exposing patients, but generators trained on one hospital's data generalize poorly elsewhere and are limited by how much data that hospital holds",
+      "Identified and characterized a personalization–generalization trade-off in federated EHR generation: joint training improves transfer across hospitals but degrades fit to each hospital's own patients",
+      "Proposed FedLibra, which pushes the personalization–generalization frontier under prevalence R² to generate calibrated patient data for any hospital; fine-tunes the HALO autoregressive language model with federated training and contributes the models to PyHealth"
     ],
     "link": "https://github.com/sunlabuiuc/PyHealth",
     "linkLabel": "PyHealth on GitHub"
-  },
-  {
-    "title": "Private Personalized Federated Reinforcement Learning",
-    "date": "Ongoing",
-    "highlights": [
-      "Federated reinforcement learning across heterogeneous environments that share latent structure, enabling client-specific policy adaptation under limited communication",
-      "Analyzing privacy–utility and personalization–generalization tradeoffs for federated policy learning"
-    ]
   }
 ]

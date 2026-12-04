@@ -7,7 +7,8 @@
     "citation": "Du, J., and Banerjee, A. (2025). Computationally Efficient Methods for Invariant Feature Selection with Sparsity. In Proceedings of the Forty-first Conference on Uncertainty in Artificial Intelligence (UAI 2025).",
     "paperUrl": "files/uai2025.pdf",
     "externalUrl": "https://proceedings.mlr.press/v286/du25b.html",
-    "status": "available"
+    "status": "available",
+    "category": "ml"
   },
   {
     "title": "Tracking the Hidden Trade of Non-native Pet Amphibians in the United States",
@@ -15,7 +16,8 @@
     "venue": "Biological Conservation",
     "excerpt": "This paper investigates the hidden trade of non-native pet amphibians in the United States.",
     "citation": "Edmonds, D., Du, J., Stickley, S., and Sucre, S. (2026). Tracking the Hidden Trade of Non-native Pet Amphibians in the United States. Biological Conservation.",
-    "paperUrl": "https://www.sciencedirect.com/science/article/pii/S0006320726000224?ref=pdf_download&fr=RR-2&rr=9dc737c169080ea2"
+    "paperUrl": "https://www.sciencedirect.com/science/article/pii/S0006320726000224?ref=pdf_download&fr=RR-2&rr=9dc737c169080ea2",
+    "category": "other"
   },
   {
     "title": "Self-Navigating Robots Use BLE",
@@ -24,6 +26,7 @@
     "excerpt": "Self-navigating robots using Bluetooth signal strength to determine distance.",
     "citation": "Du, Jane and Glueck, Jacob (2018). Self-Navigating Robots Use BLE. Circuit Cellar. 1(1).",
     "paperUrl": "files/self-nav-robots.pdf",
-    "status": "available"
+    "status": "available",
+    "category": "other"
   }
 ]

@@ -5,7 +5,7 @@ This repository was generated with the help of GPT-5.3-Codex and Claude Code, Ma
 
 ## Site Structure
 
-- `index.html`: The whole site, one scrolling page with About, Research, Publications, Internships, and Teaching blocks; the navbar jumps to each one
+- `index.html`: The whole site, one scrolling page with About, Research, Publications, Experience, and Teaching blocks; the navbar jumps to each one
 - `publications.html`, `teaching.html`, `talks.html`, `files.html`: Redirects to `index.html` so old links keep working
 - `data/*.json`: Editable content sources
 - `assets/css/styles.css`: Site styles
@@ -16,13 +16,13 @@ This repository was generated with the help of GPT-5.3-Codex and Claude Code, Ma
 
 Most updates happen in `data/<x>.json`:
 
-- Update name, email, and biography in `profile`
+- Update name, email, biography, job-market line (`jobMarket`), CV link (`cvUrl`), and social links (`social`) in `profile`; remove `jobMarket` to hide that line
 - Add or edit publications in `publications`
 - Add or edit research projects in `projects` (`title`, `date`, `highlights`, optional `link`/`linkLabel`)
-- Add or edit internships in `internships` (`company`, `role`, `location`, `date`, `highlights`, optional `link`/`linkLabel`)
+- Add or edit internships in `internships` (shown under Experience) (`company`, `role`, `location`, `date`, `highlights`, optional `link`/`linkLabel`)
 - Add or edit teaching items in `teaching`
 
-Publications are shown newest first, sorted by `date`. `talks.json` and `files.json` are not currently shown on the site.
+Publications are split into a Machine Learning group and an Other group (set `"category": "other"` for non-ML papers), each shown newest first by `date`. `talks.json` and `files.json` are not currently shown on the site.
 
 Publication links support local and external hosting:
 

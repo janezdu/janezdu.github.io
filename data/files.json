@@ -5,11 +5,6 @@
     "path": "files/cv.pdf"
   },
   {
-    "title": "Resume",
-    "description": "Most recent one-page resume.",
-    "path": "files/resume.pdf"
-  },
-  {
     "title": "UAI 2025 Paper PDF",
     "description": "Computationally Efficient Methods for Invariant Feature Selection with Sparsity.",
     "path": "files/uai2025.pdf"

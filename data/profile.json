@@ -1,12 +1,14 @@
 {
   "name": "Jane Du",
-  "headline": "PhD Candidate in Computer Science at UIUC",
+  "headline": "PhD Candidate in Computer Science at UIUC · Offline RL, LLM fine-tuning, ML for healthcare",
   "location": "Urbana, Illinois",
   "email": "zd16@illinois.edu",
+  "jobMarket": "I am on the 2026–27 job market for industry research scientist and machine learning roles starting summer 2027, and am also open to quantitative research and postdoctoral positions.",
   "bio": [
-    "I am a PhD candidate in Computer Science at the University of Illinois Urbana-Champaign, advised by <a href=\"https://arindam.cs.illinois.edu/\">Professor Arindam Banerjee</a>, and expect to graduate in 2027. My research spans federated learning, reinforcement learning, privacy-preserving machine learning, multitask and multi-domain learning, and optimization, with applications in healthcare.",
-    "My current work focuses on private, personalized federated reinforcement learning across heterogeneous environments, and on federated generation of electronic health records (EHR) as part of the open-source <a href=\"https://github.com/sunlabuiuc/PyHealth\">PyHealth</a> project. In 2026 I am a Research Scientist Intern at Meta, full-time over the summer and part-time through the fall, studying offline reinforcement learning for Facebook feed ranking.",
-    "I earned my BS and MS from Cornell University, with a minor in Mathematics. During my MS, I was advised by <a href=\"https://www.cs.cornell.edu/~sridharan/\">Professor Karthik Sridharan</a>. I have also interned as a software developer at Microsoft and Geotab."
+    "I am a PhD candidate in Computer Science at the University of Illinois Urbana-Champaign, advised by <a href=\"https://arindam.cs.illinois.edu/\">Professor Arindam Banerjee</a>, graduating in summer 2027. I work on offline reinforcement learning and fine-tuning generative language models, with applications in recommender systems and healthcare.",
+    "In 2026 I was a Research Scientist Intern and then a Student Researcher at Meta, where I applied offline reinforcement learning to production Facebook feed ranking and validated it with off-policy evaluation and live A/B tests.",
+    "At UIUC, I study federated offline reinforcement learning, where agents learn a policy and world model from one another's logged experience without sharing data, then keep improving their policies at inference time. I also fine-tune generative language models to synthesize electronic health records (EHR) across hospitals without centralizing patient data, and contribute these models to the open-source <a href=\"https://github.com/sunlabuiuc/PyHealth\">PyHealth</a> toolkit.",
+    "I earned my BS and MS in Computer Science from Cornell University, with a minor in Mathematics; during my MS I was advised by <a href=\"https://www.cs.cornell.edu/~sridharan/\">Professor Karthik Sridharan</a>. Earlier, I interned as a software developer at Microsoft and Geotab."
   ],
   "social": [
     {
@@ -16,6 +18,10 @@
     {
       "label": "LinkedIn",
       "url": "https://www.linkedin.com/in/janezdu"
+    },
+    {
+      "label": "Google Scholar",
+      "url": "https://scholar.google.com/citations?user=O_Tp7C8AAAAJ"
     }
   ],
   "cvUrl": "files/cv.pdf"

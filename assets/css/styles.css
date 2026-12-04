@@ -341,3 +341,12 @@ li {
     height: 110px;
   }
 }
+
+.job-market {
+  margin: 1rem 0 0.25rem;
+  padding: 0.6rem 0.85rem;
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
+  border-radius: 6px;
+  font-weight: 500;
+}
